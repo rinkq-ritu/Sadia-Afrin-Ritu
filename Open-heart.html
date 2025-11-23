@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* বেসিক সেটআপ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* ভেসে থাকা হার্ট কন্টেইনার */
+        .heart-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* প্রতিটি হার্ট */
+        .heart {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.7);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* মেইন কার্ড */
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 135, 0.3);
+            text-align: center;
+            z-index: 1;
+            max-width: 400px;
+            width: 90%;
+            backdrop-filter: blur(5px);
+            border: 2px solid #fff;
+            animation: popUp 1s ease-out;
+        }
+
+        @keyframes popUp {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* ছবির ডিজাইন */
+        .photo-frame {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 20px;
+        }
+        
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #ff758c;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ছবির পেছনের গ্লো (Heartbeat) */
+        .pulse-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 5px solid #ff758c;
+            animation: pulse 2s infinite;
+            z-index: 1;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+
+        /* টেক্সট স্টাইল */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff4757;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        /* বাটন স্টাইল */
+        .btn {
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+            transition: transform 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- পপ-আপ লাভ লেটার --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .letter {
+            background: #fff0f5;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 85%;
+            text-align: center;
+            border: 2px dashed #ff758c;
+            position: relative;
+        }
+
+        .letter h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff4757;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .letter p {
+            color: #444;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .close-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-container" id="hearts"></div>
+
+    <div class="card">
+        <div class="photo-frame">
+            <div class="pulse-ring"></div>
+            <img src="https://i.postimg.cc/q7mSfHhb/IMG-20251123-WA0009.jpg" alt="My Love" class="profile-pic">
+        </div>
+
+        <h1>Sadia Afrin Ritu</h1>
+        <p class="subtitle">You are the most beautiful part of my life ❤️</p>
+
+        <button class="btn" onclick="openLetter()">Open My Heart 💌</button>
+    </div>
+
+    <div id="loveModal" class="modal">
+        <div class="letter">
+            <h2>My Dearest Ritu,</h2>
+            
+            <p>
+                From the moment you entered my life, everything became brighter. 
+                Your smile is my favorite thing in the world. 
+                I just wanted to make this small page to tell you how much you mean to me.
+                <br><br>
+                <strong>I Love You!</strong>
+            </p>
+
+            <button class="close-btn" onclick="closeLetter()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // --- হার্ট রেইন এনিমেশন স্ক্রিপ্ট ---
+        const heartContainer = document.getElementById('hearts');
+        const symbols = ['❤️', '💖', '💕', '🌸', '✨']; // বিভিন্ন আইকন
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // রেন্ডম আইকন সিলেক্ট করা
+            heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            
+            // রেন্ডম পজিশন এবং সাইজ
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            
+            // রেন্ডম স্পিড
+            const duration = Math.random() * 3 + 2; // ২ থেকে ৫ সেকেন্ড
+            heart.style.animationDuration = duration + 's';
+            
+            heartContainer.appendChild(heart);
+
+            // এনিমেশন শেষ হলে এলিমেন্ট মুছে ফেলা (মেমোরি সেভ করতে)
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // প্রতি ৩০০ মিলিসেকেন্ডে একটি করে হার্ট তৈরি হবে
+        setInterval(createHeart, 300);
+
+        // --- পপ-আপ কন্ট্রোল ---
+        function openLetter() {
+            document.getElementById('loveModal').style.display = 'flex';
+        }
+
+        function closeLetter() {
+            document.getElementById('loveModal').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
